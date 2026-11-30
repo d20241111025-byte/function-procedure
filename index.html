@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Function dan Procedure – Jadi Hero Kod!</title>
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--tx:#1d2140;--mut:#5b6088;--pri:#6c3ee8;--fn:#6c3ee8;--pc:#0f9d78;--ok:#0f9d78;--bad:#d8384a;--code:#1d2140;--codetx:#c9f5e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14162b;--card:#1f2242;--tx:#eef0ff;--mut:#a5aad6;--pri:#a98bff;--fn:#a98bff;--pc:#3fd6a8;--ok:#3fd6a8;--bad:#ff6b7d;--code:#0c0e1d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14162b;--card:#1f2242;--tx:#eef0ff;--mut:#a5aad6;--pri:#a98bff;--fn:#a98bff;--pc:#3fd6a8;--ok:#3fd6a8;--bad:#ff6b7d;--code:#0c0e1d}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow:auto;padding:20px 5vw}
+.s{display:none;max-width:860px;margin:0 auto;animation:in .35s}.s.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,6vw,48px);margin:.2em 0}h2{font-size:clamp(22px,4.5vw,32px);margin:.2em 0 .5em}
+p,li{font-size:clamp(16px,2.6vw,20px);line-height:1.5}.big{font-size:64px}.mut{color:var(--mut)}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+pre{background:var(--code);color:var(--codetx);padding:14px;border-radius:12px;overflow-x:auto;font-size:clamp(14px,2.4vw,18px);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--pri);color:#fff;margin:4px 4px 4px 0}
+button.alt{background:var(--pc)}button.ghost{background:var(--card);color:var(--tx);border:2px solid var(--pri)}
+input{font:inherit;width:80px;padding:8px;border-radius:8px;border:2px solid var(--pri);background:var(--card);color:var(--tx)}
+.out{background:var(--card);border-left:6px solid var(--pc);padding:10px 14px;border-radius:8px;margin-top:8px;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.flip{cursor:pointer;min-height:110px;text-align:center;border:3px dashed var(--pri);display:flex;align-items:center;justify-content:center;border-radius:16px;padding:12px;background:var(--card)}
+.flip.open{border-style:solid;border-color:var(--pc)}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;color:#fff;font-weight:700}
+.f{background:var(--fn)}.p{background:var(--pc)}
+nav{display:flex;align-items:center;gap:8px;padding:10px 5vw;background:var(--card)}
+#bar{flex:1;height:8px;background:var(--bg);border-radius:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.good{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+</style></head><body>
+<main>
+
+<section class="s on">
+<div class="big">🦸</div>
+<h1>Function dan Procedure</h1>
+<p>Jadi <b>Hero Kod</b>: tulis sekali, guna banyak kali!</p>
+<p class="mut">Struktur Kod Arahan 4.2 · Tingkatan 1 · Tekan <b>Seterusnya</b> atau kekunci anak panah →</p>
+</section>
+
+<section class="s">
+<h2>🍳 Bayangkan anda masak nasi goreng…</h2>
+<p>Kalau 10 kawan nak makan, adakah anda tulis resipi 10 kali? Tentu tidak! Anda tulis <b>sekali</b>, lepas itu <b>panggil</b> resipi itu bila perlu.</p>
+<div class="card"><p>👉 Dalam pengaturcaraan, "resipi" ini dipanggil <b>subatur cara</b>. Ada dua jenis:</p>
+<span class="tag f">Function</span> &nbsp; <span class="tag p">Procedure</span></div>
+<p>Masalah besar dipecahkan kepada tugas kecil. Setiap tugas kecil ada satu subatur cara.</p>
+<p><b>Teka dulu:</b> pada pendapat anda, apa beza keduanya?</p>
+<button class="ghost" onclick="this.nextElementSibling.hidden=false;this.hidden=true">Tunjuk petunjuk 💡</button>
+<div class="out" hidden>Satu memberi <b>jawapan balik</b>, satu lagi hanya <b>membuat kerja</b>. Teruskan untuk tahu yang mana!</div>
+</section>
+
+<section class="s">
+<h2>❓ Apa itu <span class="tag f">Function</span>?</h2>
+<div class="card"><p><b>Function</b> ialah sekumpulan arahan yang ada <b>nama</b>, dibuat untuk menyelesaikan <b>satu tugas</b>, dan <b>memulangkan nilai</b> kepada kita.</p></div>
+<p>🥤 Contoh: mesin jual air. Kita beri duit, mesin buat kerja, dan kita <b>dapat air balik</b>.</p>
+<ul><li>Ada <b>nama khusus</b></li><li>Boleh ada input (parameter) atau tidak</li><li>Guna <code>return</code> untuk hantar jawapan balik</li></ul>
+<p><b>Ada 2 jenis. Klik untuk lihat contoh:</b></p>
+<button onclick="$('ofn').innerHTML='<b>Built-in</b> (sedia ada): <code>len(\"Python\")</code> → <b>6</b>, <code>int(\"7\")</code> → <b>7</b>'">Sedia ada (built-in)</button><button class="alt" onclick="$('ofn').innerHTML='<b>Ditulis pengguna</b>: kita tulis sendiri dengan <code>def</code>, contohnya <code>def baki(duit, harga)</code>'">Ditulis pengguna</button>
+<div class="out" id="ofn">Pilih satu jenis 👆</div>
+</section>
+
+<section class="s">
+<h2>❓ Apa itu <span class="tag p">Procedure</span>?</h2>
+<div class="card"><p><b>Procedure</b> ialah sekumpulan arahan yang ada <b>nama</b> dan melakukan <b>satu tugas</b>, tetapi <b>tidak memulangkan nilai</b>. Ia hanya membuat kerja, contohnya memaparkan maklumat.</p></div>
+<p>🔔 Contoh: loceng sekolah. Ia berbunyi (kerja dibuat), tapi tidak memberi apa-apa kepada kita.</p>
+<ul><li>Ada <b>nama khusus</b></li><li>Boleh ada parameter atau tidak</li><li><b>Tidak perlu</b> <code>return</code></li><li>Dalam Python, ia sebenarnya memulangkan <code>None</code> (maksudnya: tiada nilai)</li></ul>
+<div class="card"><p>🧠 <b>Cara ingat mudah:</b><br>Function = <b>kira lalu beri jawapan</b> 🧮<br>Procedure = <b>buat kerja sahaja</b> 📣</p></div>
+</section>
+
+<section class="s">
+<h2>🔬 Bahagian-bahagian Function</h2>
+<pre>def baki(duit, harga):
+    return duit - harga
+
+hasil = baki(220, 200)</pre>
+<p>Klik untuk faham setiap bahagian:</p>
+<button class="ghost" onclick="ana(0)">def</button><button class="ghost" onclick="ana(1)">baki</button><button class="ghost" onclick="ana(2)">(duit, harga)</button><button class="ghost" onclick="ana(3)">return</button><button class="ghost" onclick="ana(4)">baki(220, 200)</button>
+<div class="out" id="oan">Klik satu bahagian 👆</div>
+<p class="mut">Procedure ditulis sama, cuma <b>tiada return</b>.</p>
+</section>
+
+<section class="s">
+<h2>🤔 Kenapa guna Function dan Procedure?</h2>
+<div class="grid">
+<div class="card"><p>♻️ <b>Guna semula</b><br>Tulis sekali, panggil banyak kali.</p></div>
+<div class="card"><p>🧹 <b>Kemas</b><br>Kod tidak bersepah dan mudah dibaca.</p></div>
+<div class="card"><p>🧱 <b>Modular</b><br>Masalah besar dipecah jadi bahagian kecil.</p></div>
+<div class="card"><p>🐞 <b>Mudah dibaiki</b><br>Ralat senang dikesan kerana kod terasing.</p></div>
+</div>
+<p>Sekarang kita tengok contoh sebenar dalam permainan MyStemVille! 🎮</p>
+</section>
+
+<section class="s">
+<h2><span class="tag f">Function</span> Mesin jual air 🥤</h2>
+<p>Masukkan duit (input) → mesin kira → <b>keluarkan baki</b> (nilai dipulangkan).</p>
+<p>Dalam permainan MyStemVille: baki 220, beli item 200 → baki baru <b>20</b>.</p>
+<pre>def baki(duit, harga):
+    return duit - harga
+
+hasil = baki(220, 200)
+print(hasil)</pre>
+<div class="card"><b>Cuba sendiri!</b><br>
+Duit: <input id="d" type="number" value="220"> Harga: <input id="h" type="number" value="200">
+<button class="alt" onclick="run()">▶ Jalankan</button>
+<div class="out" id="o1">Tekan Jalankan</div></div>
+<p>Kunci: function guna <b>return</b> untuk menghantar nilai balik.</p>
+</section>
+
+<section class="s">
+<h2><span class="tag p">Procedure</span> Butang profil 👤</h2>
+<p>Klik butang profil → papar maklumat pemain. Tiada nilai dihantar balik, hanya <b>kerja dibuat</b>.</p>
+<pre>def papar_profil():
+    print("Nama: Priya")
+    print("Tahap: 1")
+
+papar_profil()</pre>
+<button class="alt" onclick="prof()">👤 Klik butang profil</button>
+<div class="out" id="o2">Menunggu klik…</div>
+<p class="mut">Fakta menarik: dalam Python, procedure sebenarnya memulangkan nilai <b>None</b> secara senyap.</p>
+</section>
+
+<section class="s">
+<h2>⚔️ Function lawan Procedure</h2>
+<p>Klik setiap kad untuk buka rahsianya!</p>
+<div class="grid" id="flips"></div>
+</section>
+
+<section class="s">
+<h2>🧩 Parameter dan Argumen</h2>
+<pre>def salam(nama):      # nama = parameter
+    print("Hai", nama)
+
+salam("Aiman")        # "Aiman" = argumen</pre>
+<div class="card"><p>🥡 <b>Parameter</b> = bekas kosong (pemboleh ubah dalam function).<br>🍜 <b>Argumen</b> = makanan yang kita isi (nilai sebenar).</p></div>
+<p>Klik untuk uji: dalam <code>salam("Aiman")</code>, "Aiman" ialah…</p>
+<button class="ghost" onclick="pa(this,0)">Parameter</button><button class="ghost" onclick="pa(this,1)">Argumen</button>
+<div class="out" id="o3"></div>
+</section>
+
+<section class="s">
+<h2>🎮 Permainan: Function atau Procedure?</h2>
+<p id="gq" style="font-weight:700"></p>
+<button class="p-btn" style="background:var(--fn)" onclick="gg(1)">Function</button>
+<button class="alt" onclick="gg(0)">Procedure</button>
+<div class="out" id="gf"></div>
+<p class="mut" id="gs"></p>
+</section>
+
+<section class="s">
+<h2>📝 Kuiz Pantas</h2>
+<p id="qq" style="font-weight:700"></p>
+<div id="qo"></div><div class="out" id="qf"></div>
+<button onclick="nq()" id="qn" hidden>Soalan seterusnya →</button>
+</section>
+
+<section class="s">
+<h2>🏆 Ringkasan</h2>
+<div class="card"><p>✅ <b>Function</b>: memulangkan nilai (guna <code>return</code>)</p>
+<p>✅ <b>Procedure</b>: melakukan tugas, tiada nilai dipulang (<code>None</code>)</p>
+<p>✅ Kedua-duanya boleh dipanggil <b>berulang kali</b></p>
+<p>✅ <b>Parameter</b> = bekas, <b>Argumen</b> = isi</p></div>
+<p>Anda kini Hero Kod! 🦸 Cabaran: tulis procedure <code>ucap()</code> yang memaparkan nama anda.</p>
+</section>
+
+</main>
+<nav><button class="ghost" onclick="go(-1)">← Kembali</button><div id="bar"><i></i></div><button onclick="go(1)">Seterusnya →</button></nav>
+<script>
+const S=[...document.querySelectorAll('.s')];let i=0;
+function show(){S.forEach((s,k)=>s.classList.toggle('on',k==i));document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';document.querySelector('main').scrollTop=0}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show()}
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+const $=id=>document.getElementById(id);
+const A=['<b>def</b> = kata kunci untuk <b>mencipta</b> function atau procedure.','<b>baki</b> = nama yang kita pilih. Gunakan nama yang jelas!','<b>(duit, harga)</b> = <b>parameter</b>, bekas untuk menerima input.','<b>return</b> = hantar jawapan balik. Inilah yang membezakan function.','<b>baki(220, 200)</b> = <b>memanggil</b> function. 220 dan 200 ialah <b>argumen</b>. Hasilnya: 20.'];
+function ana(k){$('oan').innerHTML=A[k]}
+function run(){const a=+$('d').value,b=+$('h').value,r=a-b;$('o1').innerHTML='baki('+a+', '+b+') → <b>'+r+'</b>'+(r<0?' 😬 duit tak cukup!':' 🎉')}
+function prof(){$('o2').innerHTML='Nama: Priya<br>Tahap: 1<br><span class="mut">Nilai dipulangkan: None</span>'}
+const F=[['⚙️ Function','Memulangkan satu atau beberapa nilai ✅'],['📣 Procedure','Tidak memulangkan nilai (hanya None) ❌'],['📥 Input','Kedua-duanya boleh ada parameter atau tidak'],['🔁 Guna semula','Kedua-duanya boleh dipanggil berulang kali'],['✍️ Nama','Function ada yang sedia ada (built-in) dan yang kita tulis sendiri'],['🎯 Tugas','Melaksanakan urutan arahan bagi satu tugas khusus']];
+$('flips').innerHTML=F.map((f,k)=>'<div class="flip" onclick="this.classList.add(\'open\');this.innerHTML=F['+k+'][1]"><b>'+f[0]+'</b></div>').join('');
+function pa(b,k){$('o3').innerHTML=k?'<span class="good">Betul! 🎉 Argumen ialah nilai sebenar yang dihantar.</span>':'<span class="no">Hampir! Parameter ada dalam def, bukan semasa memanggil.</span>'}
+const G=[['Mesin jual air: masukkan duit, keluar air',1],['Butang profil memaparkan maklumat pemain',0],['Mengira baki selepas beli item dan menghantarnya balik',1],['Mencetak ucapan Selamat Datang',0],['Mengira purata markah dan memulangkan jawapannya',1]];
+let g=0,gsc=0;
+function gshow(){if(g>=G.length){$('gq').textContent='Tamat! Skor: '+gsc+'/'+G.length+(gsc>=4?' 🏅 Hebat!':' 💪 Cuba lagi!');$('gf').textContent='';return}$('gq').textContent=(g+1)+'. '+G[g][0];$('gs').textContent='Skor: '+gsc}
+function gg(a){if(g>=G.length){g=0;gsc=0;$('gf').textContent='';gshow();return}const ok=a==G[g][1];if(ok)gsc++;$('gf').innerHTML=ok?'<span class="good">Betul! ✅</span>':'<span class="no">Salah ❌ Ia ialah '+(G[g][1]?'Function':'Procedure')+'</span>';g++;gshow()}
+gshow();
+const Q=[['Apakah nilai lalai yang dipulangkan oleh procedure Python?',['None','100','Kosong'],0],['def tambah(a, b): — a dan b dipanggil…',['Argumen','Parameter','Procedure'],1],['tambah(3, 5) — nombor 3 dan 5 dipanggil…',['Parameter','Argumen','Function'],1]];
+let q=0,qs=0;
+function qshow(){$('qn').hidden=true;$('qf').textContent='';if(q>=Q.length){$('qq').textContent='Kuiz tamat! Skor '+qs+'/'+Q.length+' 🎉';$('qo').innerHTML='<button onclick="q=0;qs=0;qshow()">Main semula</button>';return}$('qq').textContent=(q+1)+'. '+Q[q][0];$('qo').innerHTML=Q[q][1].map((t,k)=>'<button class="ghost" onclick="qa('+k+')">'+t+'</button>').join('')}
+function qa(k){if(!$('qn').hidden)return;const ok=k==Q[q][2];if(ok)qs++;$('qf').innerHTML=ok?'<span class="good">Tepat sekali! ✅</span>':'<span class="no">Jawapan: '+Q[q][1][Q[q][2]]+'</span>';$('qn').hidden=false}
+function nq(){q++;qshow()}
+qshow();
+</script></body></html>
